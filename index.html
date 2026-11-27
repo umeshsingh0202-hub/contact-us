@@ -1792,7 +1792,7 @@
               <!-- Dynamic Level 2: Sub-category / Policy Option -->
               <div class="form-field dynamic-looking-field" id="lookingSubField" style="display: none;">
                 <label for="looking_sub_category" id="lookingSubLabel">
-                  Policy Option <span class="required-dot" aria-hidden="true">*</span>
+                  Policy Option
                 </label>
                 <div class="select-wrap">
                   <select id="looking_sub_category" name="looking_sub_category">
@@ -1805,7 +1805,7 @@
             <!-- Dynamic Level 3: Plan Sub-Option (shown for Life Insurance) -->
             <div class="form-field dynamic-looking-field" id="lookingPlanField" style="display: none;">
               <label for="looking_plan_option" id="lookingPlanLabel">
-                Plan Sub-Option <span class="required-dot" aria-hidden="true">*</span>
+                Plan Sub-Option
               </label>
               <div class="select-wrap">
                 <select id="looking_plan_option" name="looking_plan_option">
@@ -1866,7 +1866,7 @@
 
             
             <div class="form-field dynamic-source-detail-field" id="sourceDetailField" style="display: none;">
-              <label for="source_detail" id="sourceDetailLabel">Location Address <span class="required-dot" aria-hidden="true">*</span></label>
+              <label for="source_detail" id="sourceDetailLabel">Location Address</label>
               <input type="text" id="source_detail" name="source_detail" placeholder="e.g. Connaught Place, New Delhi" />
             </div>
 
@@ -3547,7 +3547,7 @@
 
       if (conf) {
         lookingSubField.style.display = 'flex';
-        lookingSubLabel.innerHTML = `${conf.label} <span class="required-dot" aria-hidden="true">*</span>`;
+        lookingSubLabel.textContent = conf.label;
 
         let opts = `<option value="" disabled selected>${conf.placeholder}</option>`;
         if (conf.hasSubPlans) {
@@ -3560,7 +3560,7 @@
           });
         }
         lookingSubInput.innerHTML = opts;
-        lookingSubInput.setAttribute('required', 'required');
+        lookingSubInput.removeAttribute('required');
 
         if (conf.hasSubPlans) {
           updateLookingPlanField(preserveValues);
@@ -3595,13 +3595,13 @@
       if (mainConf && mainConf.hasSubPlans && selectedCat && mainConf.categories && mainConf.categories[selectedCat]) {
         const catConf = mainConf.categories[selectedCat];
         lookingPlanField.style.display = 'flex';
-        lookingPlanLabel.innerHTML = `${catConf.label} <span class="required-dot" aria-hidden="true">*</span>`;
+        lookingPlanLabel.textContent = catConf.label;
         let opts = `<option value="" disabled selected>${catConf.placeholder}</option>`;
         catConf.plans.forEach(plan => {
           opts += `<option value="${plan}">${plan}</option>`;
         });
         lookingPlanInput.innerHTML = opts;
-        lookingPlanInput.setAttribute('required', 'required');
+        lookingPlanInput.removeAttribute('required');
       } else {
         lookingPlanField.style.display = 'none';
         lookingPlanInput.removeAttribute('required');
@@ -3670,33 +3670,16 @@
       const isWhatsappValid = isValid10DigitMobile(whatsappVal);
       const isMobileValid = !mobile || isValid10DigitMobile(mobile);
 
-      const lookingConf = (typeof INSURANCE_OPTIONS_CONFIG !== 'undefined') ? INSURANCE_OPTIONS_CONFIG[lookingFor] : null;
-      const isLookingSubRequired = Boolean(lookingConf);
-      const isLookingSubValid = !isLookingSubRequired || !!lookingSubVal;
-
-      const isLookingPlanRequired = Boolean(
-        lookingConf &&
-        lookingConf.hasSubPlans &&
-        lookingSubVal &&
-        lookingConf.categories &&
-        lookingConf.categories[lookingSubVal]
-      );
-      const isLookingPlanValid = !isLookingPlanRequired || !!lookingPlanVal;
-
       const selectedSource = connectingLocInput ? connectingLocInput.value.trim() : '';
       const sourceConf = (typeof SOURCE_CONFIG !== 'undefined' && SOURCE_CONFIG[selectedSource]) ? SOURCE_CONFIG[selectedSource] : null;
       const sourceDetailVal = sourceDetailInput ? sourceDetailInput.value.trim() : '';
-      const isSourceDetailValid = !sourceConf || !sourceConf.needsDetail || !!sourceDetailVal;
 
-      if (!name || !isWhatsappValid || !lookingFor || !isLookingSubValid || !isLookingPlanValid || !isConsent || !isMobileValid || !isSourceDetailValid) {
+      if (!nameRaw || !isWhatsappValid || !lookingFor || !isConsent || !isMobileValid) {
         [
-          { id: 'name', val: name },
+          { id: 'name', val: nameRaw },
           { id: 'whatsapp', val: isWhatsappValid },
           { id: 'mobile', val: isMobileValid },
-          { id: 'looking_for', val: lookingFor },
-          { id: 'looking_sub_category', val: isLookingSubValid },
-          { id: 'looking_plan_option', val: isLookingPlanValid },
-          { id: 'source_detail', val: isSourceDetailValid }
+          { id: 'looking_for', val: lookingFor }
         ].forEach(({ id, val }) => {
           const el = document.getElementById(id);
           if (el && !val) {
@@ -3711,22 +3694,22 @@
           }
         });
 
-        if (!isConsent) {
-          consentLabel.style.borderColor = '#ef4444';
-          consentLabel.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.2)';
-          consentLabel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!nameRaw && nameEl) {
+          nameEl.focus();
+          nameEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (!isWhatsappValid && whatsappInput) {
+          whatsappInput.focus();
+          whatsappInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (!isMobileValid && mobileInput) {
+          mobileInput.focus();
+          mobileInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else if (!lookingFor && lookingForInput) {
           lookingForInput.focus();
           lookingForInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else if (!isLookingSubValid && lookingSubInput) {
-          lookingSubInput.focus();
-          lookingSubInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else if (!isLookingPlanValid && lookingPlanInput) {
-          lookingPlanInput.focus();
-          lookingPlanInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else if (!isSourceDetailValid && sourceDetailInput) {
-          sourceDetailInput.focus();
-          sourceDetailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (!isConsent) {
+          consentLabel.style.borderColor = '#ef4444';
+          consentLabel.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.2)';
+          consentLabel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         return;
@@ -3879,7 +3862,7 @@ https://bimadekhoinsurance.com
       },
       'Reference by Existing Client': {
         needsDetail: true,
-        label: 'Client Name Required',
+        label: 'Referrer Client Name',
         placeholder: 'e.g. Enter Referrer Client Name'
       },
       'Other': {
@@ -3905,9 +3888,9 @@ https://bimadekhoinsurance.com
 
       if (conf && conf.needsDetail) {
         sourceDetailField.style.display = 'flex';
-        sourceDetailLabel.innerHTML = `${conf.label} <span class="required-dot" aria-hidden="true">*</span>`;
+        sourceDetailLabel.textContent = conf.label;
         sourceDetailInput.placeholder = conf.placeholder;
-        sourceDetailInput.setAttribute('required', 'required');
+        sourceDetailInput.removeAttribute('required');
       } else {
         sourceDetailField.style.display = 'none';
         sourceDetailInput.removeAttribute('required');
