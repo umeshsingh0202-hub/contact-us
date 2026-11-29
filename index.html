@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <script src="config.js"></script>
+  <script src="config.js?v=20261129"></script>
 
   <style>
     *,
@@ -3647,7 +3647,7 @@
     const form = document.getElementById('contactForm');
     const successMsg = document.getElementById('successMsg');
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
       const finalDobOrAge = updateDobAndAgeCalculations(activeDobAgeMode);
@@ -3753,6 +3753,7 @@
         appointmentInput.value = ensureAppointmentDefaultTime(appointmentInput.value);
       }
 
+      let crmRequestPromise = Promise.resolve();
       if (targetScriptUrl) {
         try {
           const finalConnectingValue = (sourceConf && sourceConf.needsDetail && sourceDetailVal)
@@ -3793,23 +3794,18 @@
           payload.append('consent', '✅');
           payload.append('b_anti_bot_security', honeypotField ? honeypotField.value.trim() : '');
 
-          fetch(targetScriptUrl, {
+          crmRequestPromise = fetch(targetScriptUrl, {
             method: 'POST',
             mode: 'no-cors',
+            keepalive: true,
             body: payload
           }).catch(err => console.log('Fetch error:', err));
         } catch (e) {
           console.log('Submission exception:', e);
         }
+      } else {
+        console.error('CRM Script URL is missing.');
       }
-
-      successMsg.style.display = 'block';
-      successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      submitBtn.querySelector('.btn-inner').innerHTML =
-        '<span class="btn-icon">✅</span><span>Opening WhatsApp Business…</span>';
-      submitBtn.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
-      submitBtn.style.boxShadow = '0 4px 14px rgba(16, 185, 129, 0.3)';
 
       try {
         localStorage.removeItem(DRAFT_KEY);
@@ -3836,9 +3832,23 @@ https://bimadekhoinsurance.com
         ? `intent://send?phone=${cleanPhone}&text=${encodedMsg}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent(standardApiFallback)};end;`
         : standardApiFallback;
 
+      // Wait for Google Apps Script POST to complete (with a 5s safety cap) before navigating away
+      await Promise.race([
+        crmRequestPromise,
+        new Promise(resolve => setTimeout(resolve, 5000))
+      ]);
+
+      successMsg.style.display = 'block';
+      successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      submitBtn.querySelector('.btn-inner').innerHTML =
+        '<span class="btn-icon">✅</span><span>Opening WhatsApp Business…</span>';
+      submitBtn.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
+      submitBtn.style.boxShadow = '0 4px 14px rgba(16, 185, 129, 0.3)';
+
       setTimeout(() => {
         window.location.href = waBusinessUrl;
-      }, 400);
+      }, 300);
 
       setTimeout(() => {
         submitBtn.disabled = false;

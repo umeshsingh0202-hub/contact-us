@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const _V = 'Kh0ZETdfREccMBoAFRhKVV9dUS4MQwIrCEQFDjAaBhZDFx1xeVA7Cg8WJVJGWTorOA1IABAfZHBTNSoJKXJcKScIJz0zUwo2WndeWDsCPTM0EDIkIwADBxIAAHBdRF56WjIwJRAJBAAlBSJKCRxXUw==';
+  const _V = 'Kh0ZETdfREccMBoAFRhKVV9dUS4MQwIrCEQFDjAaBhZDFx1xeVA7Cg8ZHlAcXFkDC1pdVTBxCXh0AyUKEXBIJiEKYTw8DRgtV0Z4AXIGIlkjABgNGwsiHwFbXXZkflczUAcZdCtGBRtgPBxKCRxXUw==';
   const _K = 'BimaDekhoShield2026';
 
   function _resolveEndpoint() {
