@@ -343,7 +343,7 @@
       box-sizing: border-box;
     }
 
-    
+
     input[type="number"]::-webkit-outer-spin-button,
     input[type="number"]::-webkit-inner-spin-button,
     #ageInput::-webkit-outer-spin-button,
@@ -374,6 +374,7 @@
         opacity: 0;
         transform: translateY(-4px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -1102,7 +1103,7 @@
       }
     }
 
-    
+
     .appointment-festival-notice {
       margin-top: 6px;
       padding: 7px 10px;
@@ -1136,7 +1137,7 @@
       font-weight: 700;
     }
 
-    
+
     .appointment-festival-notice {
       margin-top: 6px;
       padding: 6px 9px;
@@ -1170,7 +1171,7 @@
       font-weight: 700;
     }
 
-    
+
     .cal-modal-overlay {
       position: fixed;
       top: 0;
@@ -1195,7 +1196,7 @@
       pointer-events: auto;
     }
 
-    
+
     .cal-modal-card {
       background: #ffffff;
       border-radius: 10px;
@@ -1215,7 +1216,7 @@
       transform: scale(1);
     }
 
-    
+
     .cal-modal-header {
       display: flex;
       align-items: center;
@@ -1316,7 +1317,7 @@
       background: #fee2e2;
     }
 
-    
+
     .cal-modal-body {
       display: flex;
       height: 180px;
@@ -1327,7 +1328,7 @@
       box-sizing: border-box;
     }
 
-    
+
     .cal-date-section {
       flex: 1;
       height: 180px;
@@ -1418,7 +1419,7 @@
       box-shadow: 0 1px 4px rgba(37, 99, 235, 0.35);
     }
 
-    
+
     .cal-day-cell.cal-festival-day:not(.cal-selected) {
       color: #c2410c;
       font-weight: 800;
@@ -1438,7 +1439,7 @@
       background: #fef08a;
     }
 
-    
+
     .cal-festival-info-strip {
       padding: 2px 4px;
       background: #fffbeb;
@@ -1474,7 +1475,7 @@
       white-space: nowrap;
     }
 
-    
+
     .cal-time-section {
       width: 82px;
       height: 180px;
@@ -1561,14 +1562,14 @@
       gap: 1px;
       padding: 0;
       scrollbar-width: none;
-      
+
       -ms-overflow-style: none;
-      
+
     }
 
     .cal-time-col::-webkit-scrollbar {
       display: none;
-      
+
     }
 
     .cal-time-item {
@@ -1603,7 +1604,7 @@
       box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35);
     }
 
-    
+
     .cal-modal-footer {
       display: flex;
       align-items: center;
@@ -1671,6 +1672,537 @@
     .cal-btn-primary:hover {
       background: #1d4ed8;
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+    }
+
+    /* ==========================================================================
+       TABLET UI ONLY (Portrait 601px–1024px & Touch/Stylus Tablets up to 1366px)
+       Desktop UI (>= 1025px non-coarse) & Mobile UI (<= 600px) stay 100% untouched
+       ========================================================================== */
+    @media (min-width: 601px) and (max-width: 1024px),
+    (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+      body {
+        padding: 16px 18px;
+      }
+
+      .form-wrapper {
+        width: 100%;
+        max-width: min(940px, 96vw);
+      }
+
+      .brand-header-bar {
+        margin-bottom: 14px;
+        padding: 0 4px;
+        gap: 14px;
+      }
+
+      .brand-name {
+        font-size: 25px;
+      }
+
+      .brand-tag {
+        font-size: 16.5px;
+      }
+
+      .btn-top-reset {
+        font-size: 15px;
+        padding: 10px 20px;
+        min-height: 44px;
+        border-radius: 24px;
+        touch-action: manipulation;
+      }
+
+      .card-header {
+        padding: 24px 30px 20px;
+      }
+
+      .card-header h1 {
+        font-size: 33px;
+        letter-spacing: -0.5px;
+      }
+
+      .card-header p {
+        font-size: 16.5px;
+        margin-top: 6px;
+      }
+
+      .form-body {
+        padding: 24px 28px 28px;
+      }
+
+      .section-label {
+        margin: 22px 0 14px;
+        gap: 10px;
+      }
+
+      .section-label:first-child {
+        margin-top: 0;
+      }
+
+      .section-label .s-icon {
+        font-size: 20px;
+      }
+
+      .section-label .s-text {
+        font-size: 15.5px;
+        font-weight: 800;
+        letter-spacing: 0.9px;
+      }
+
+      .field-group {
+        gap: 16px;
+      }
+
+      .field-row,
+      .field-row.field-row-insurance {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .field-row.field-row-name-dob {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 20px;
+      }
+
+      .form-field {
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .form-field label,
+      .field-label-row label[for="dobInput"] {
+        font-size: 16.5px !important;
+        font-weight: 600;
+      }
+
+      .form-field label .required-dot {
+        font-size: 17px;
+      }
+
+      .name-two-boxes-row {
+        gap: 8px;
+      }
+
+      .prefix-box {
+        width: 64px !important;
+        min-width: 64px !important;
+        max-width: 64px !important;
+        height: 62px !important;
+        font-size: 16.5px !important;
+        font-weight: 700;
+        border-radius: 10px !important;
+        touch-action: manipulation;
+      }
+
+      .name-two-boxes-row input#name {
+        height: 62px !important;
+        font-size: 18px !important;
+        padding: 0 16px !important;
+      }
+
+      .form-field input[type="text"],
+      .form-field input[type="tel"],
+      .form-field input[type="number"],
+      .form-field input[type="date"],
+      .form-field input[type="datetime-local"],
+      .form-field select,
+      .dob-age-input {
+        height: 62px;
+        font-size: 18px;
+        font-weight: 500;
+        padding: 0 16px;
+        border-radius: 10px;
+        touch-action: manipulation;
+      }
+
+      .form-field input[type="text"]::placeholder,
+      .form-field input[type="tel"]::placeholder,
+      .form-field input[type="number"]::placeholder,
+      .form-field textarea::placeholder,
+      .dob-age-input::placeholder {
+        font-size: 16.5px;
+      }
+
+      .form-field select {
+        padding-right: 48px;
+      }
+
+      .form-field select option {
+        font-size: 18px;
+        padding: 12px;
+      }
+
+      .select-wrap::after {
+        right: 16px;
+        width: 14px;
+        height: 9px;
+      }
+
+      .form-field textarea {
+        min-height: 106px;
+        padding: 14px 16px;
+        font-size: 18px;
+        line-height: 1.55;
+        border-radius: 10px;
+      }
+
+      .label-cal-btn {
+        font-size: 14px;
+        padding: 5px 12px;
+        border-radius: 7px;
+        gap: 5px;
+        touch-action: manipulation;
+      }
+
+      .input-box-wrapper input.dob-age-input {
+        padding: 0 78px 0 14px !important;
+        font-size: 18px !important;
+        font-weight: 500;
+      }
+
+      .inner-toggle-pill {
+        right: 5px;
+        padding: 2px;
+        gap: 2px;
+        border-radius: 7px;
+      }
+
+      .mode-btn {
+        font-size: 13px;
+        padding: 0 11px;
+        height: 24px;
+        line-height: 24px;
+        border-radius: 5px;
+        touch-action: manipulation;
+      }
+
+      .dob-age-live-badge {
+        font-size: 13.5px;
+        padding: 4px 10px;
+      }
+
+      .phone-count-msg {
+        font-size: 14.5px;
+        margin-top: 4px;
+      }
+
+      .input-with-icon input#appointment {
+        padding-right: 112px !important;
+      }
+
+      .input-with-icon input#appointment::placeholder {
+        font-size: 13.5px;
+      }
+
+      .icon-group {
+        right: 7px;
+        gap: 6px;
+      }
+
+      .input-icon-btn {
+        width: 46px;
+        height: 46px;
+        font-size: 21px;
+        border-radius: 9px;
+        touch-action: manipulation;
+      }
+
+      .appointment-festival-notice {
+        font-size: 14.5px;
+        padding: 10px 14px;
+        border-radius: 8px;
+      }
+
+      .consent-wrapper {
+        padding: 14px 18px;
+        margin-top: 18px;
+        gap: 12px;
+        border-radius: 10px;
+        touch-action: manipulation;
+      }
+
+      .custom-checkbox {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        margin-top: 1px;
+      }
+
+      .custom-checkbox .check-mark {
+        font-size: 15px;
+      }
+
+      .consent-text {
+        font-size: 14.5px;
+        line-height: 1.45;
+      }
+
+      .submit-area {
+        margin-top: 20px;
+      }
+
+      .btn-submit {
+        padding: 18px 28px;
+        min-height: 64px;
+        font-size: 20px;
+        border-radius: 12px;
+        touch-action: manipulation;
+      }
+
+      .btn-submit .btn-icon {
+        font-size: 23px;
+      }
+
+      .success-msg {
+        font-size: 17px;
+        padding: 20px 24px;
+      }
+
+      .btn-fill-again {
+        font-size: 16.5px;
+        padding: 12px 26px;
+        touch-action: manipulation;
+      }
+
+      .form-footer {
+        margin-top: 16px;
+        font-size: 14.5px;
+      }
+
+      /* Stylus-friendly Calendar & Time Picker Modal for Tablet */
+      .cal-modal-card {
+        width: 500px;
+        max-width: 92vw;
+        border-radius: 14px;
+      }
+
+      .cal-modal-header {
+        height: 56px;
+        padding: 8px 16px;
+      }
+
+      .cal-nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        border-radius: 8px;
+        touch-action: manipulation;
+      }
+
+      .cal-header-selects {
+        gap: 8px;
+      }
+
+      .cal-dropdown-select {
+        font-size: 16px;
+        padding: 6px 28px 6px 12px;
+        border-radius: 8px;
+      }
+
+      .cal-dropdown-arrow {
+        right: 9px;
+        font-size: 11px;
+      }
+
+      .cal-close-btn {
+        font-size: 22px;
+        padding: 6px 10px;
+        touch-action: manipulation;
+      }
+
+      .cal-modal-body {
+        height: 338px;
+        max-height: 338px;
+      }
+
+      .cal-date-section {
+        height: 338px;
+        max-height: 338px;
+        padding: 10px 14px;
+      }
+
+      .cal-weekdays-row {
+        font-size: 14px;
+        height: 26px;
+        line-height: 26px;
+      }
+
+      .cal-days-grid {
+        grid-template-rows: repeat(6, 40px);
+        gap: 2px;
+        height: 250px;
+        max-height: 250px;
+      }
+
+      .cal-day-cell {
+        height: 40px;
+        font-size: 15px;
+        border-radius: 7px;
+        touch-action: manipulation;
+      }
+
+      .cal-festival-info-strip {
+        height: 30px;
+        max-height: 30px;
+        font-size: 13px;
+        padding: 4px 10px;
+      }
+
+      .cal-fest-icon {
+        font-size: 15px;
+      }
+
+      .cal-time-section {
+        width: 136px;
+        height: 338px;
+        max-height: 338px;
+        padding: 10px 8px;
+      }
+
+      .cal-time-title {
+        font-size: 14px;
+        height: 24px;
+        line-height: 24px;
+      }
+
+      .cal-time-cols-header {
+        font-size: 12.5px;
+        height: 20px;
+        line-height: 20px;
+      }
+
+      .cal-arrow-row {
+        height: 20px;
+        gap: 4px;
+      }
+
+      .cal-time-arrow-btn {
+        height: 20px;
+        font-size: 12px;
+        border-radius: 4px;
+        touch-action: manipulation;
+      }
+
+      .cal-time-pickers-wrap {
+        height: 228px;
+        max-height: 228px;
+        gap: 5px;
+      }
+
+      .cal-time-col {
+        height: 228px;
+        max-height: 228px;
+        gap: 3px;
+      }
+
+      .cal-time-item {
+        height: 36px;
+        max-height: 36px;
+        line-height: 36px;
+        font-size: 14.5px;
+        border-radius: 6px;
+        touch-action: manipulation;
+      }
+
+      .cal-modal-footer {
+        padding: 12px 16px;
+      }
+
+      .cal-footer-right {
+        gap: 10px;
+      }
+
+      .cal-btn-secondary,
+      .cal-btn-today,
+      .cal-btn-primary {
+        font-size: 15px;
+        padding: 9px 18px;
+        border-radius: 8px;
+        touch-action: manipulation;
+      }
+    }
+
+    /* Tablet Landscape compact vertical rhythm so form fits comfortably */
+    @media (min-width: 601px) and (max-width: 1024px) and (orientation: landscape),
+    (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+      body {
+        padding: 12px 24px;
+      }
+
+      .form-wrapper {
+        max-width: min(1000px, 95vw);
+      }
+
+      .brand-header-bar {
+        margin-bottom: 10px;
+      }
+
+      .card-header {
+        padding: 18px 32px 14px;
+      }
+
+      .form-body {
+        padding: 20px 32px 22px;
+      }
+
+      .section-label {
+        margin: 16px 0 10px;
+      }
+
+      .field-group {
+        gap: 12px;
+      }
+
+      .form-field input[type="text"],
+      .form-field input[type="tel"],
+      .form-field input[type="number"],
+      .form-field input[type="date"],
+      .form-field input[type="datetime-local"],
+      .form-field select,
+      .dob-age-input,
+      .name-two-boxes-row input#name,
+      .prefix-box {
+        height: 56px !important;
+      }
+
+      .mode-btn {
+        height: 22px;
+        line-height: 22px;
+      }
+
+      .form-field textarea {
+        min-height: 88px;
+        padding: 12px 16px;
+      }
+
+      .consent-wrapper {
+        margin-top: 14px;
+        padding: 10px 16px;
+      }
+
+      .submit-area {
+        margin-top: 14px;
+      }
+
+      .btn-submit {
+        min-height: 58px;
+        padding: 15px 28px;
+      }
+
+      .form-footer {
+        margin-top: 12px;
+      }
+    }
+
+    /* Prevent placeholder/option text clipping on narrower Tablet Portrait widths (601px–840px) */
+    @media (min-width: 601px) and (max-width: 840px) {
+      .form-field select#looking_for {
+        font-size: 16px;
+        padding-right: 38px;
+      }
+
+      .input-with-icon input#appointment::placeholder {
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -1740,7 +2272,8 @@
                   <div class="inner-toggle-pill">
                     <button type="button" class="mode-btn active" data-mode="dob" tabindex="-1"
                       title="Enter DOB Manually">DOB</button>
-                    <button type="button" class="mode-btn" data-mode="age" tabindex="-1" title="Enter Age Manually">Age</button>
+                    <button type="button" class="mode-btn" data-mode="age" tabindex="-1"
+                      title="Enter Age Manually">Age</button>
                   </div>
                 </div>
 
@@ -1837,7 +2370,8 @@
                   <div class="icon-group">
                     <button type="button" id="datePickerBtn" class="input-icon-btn" tabindex="-1"
                       title="Pick Date (Indian Calendar &amp; Festivals)">📅</button>
-                    <button type="button" id="timePickerBtn" class="input-icon-btn" tabindex="-1" title="Pick 24-Hr Time">🕐</button>
+                    <button type="button" id="timePickerBtn" class="input-icon-btn" tabindex="-1"
+                      title="Pick 24-Hr Time">🕐</button>
                   </div>
                 </div>
                 <div id="appointmentFestivalNotice" class="appointment-festival-notice" style="display: none;"></div>
@@ -1864,10 +2398,11 @@
               </div>
             </div>
 
-            
+
             <div class="form-field dynamic-source-detail-field" id="sourceDetailField" style="display: none;">
               <label for="source_detail" id="sourceDetailLabel">Location Address</label>
-              <input type="text" id="source_detail" name="source_detail" placeholder="e.g. Connaught Place, New Delhi" />
+              <input type="text" id="source_detail" name="source_detail"
+                placeholder="e.g. Connaught Place, New Delhi" />
             </div>
 
             <div class="form-field">
@@ -1916,7 +2451,7 @@
 
   </div>
 
-  
+
   <div id="customCalendarModal" class="cal-modal-overlay" style="display: none;" aria-hidden="true">
     <div class="cal-modal-card" role="dialog" aria-modal="true" aria-label="Appointment Calendar & Time Picker">
 
@@ -4163,7 +4698,7 @@ https://bimadekhoinsurance.com
     loadDraft();
     loadPersistentLocation();
 
-    
+
   </script>
 </body>
 
