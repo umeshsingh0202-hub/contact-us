@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <script src="config.js?v=20261129"></script>
+  <script src="config.js?v=20261130"></script>
 
   <style>
     *,
@@ -3717,7 +3717,7 @@
 
       submitBtn.disabled = true;
       submitBtn.querySelector('.btn-inner').innerHTML =
-        '<span class="btn-icon">💬</span><span>Redirecting to WhatsApp Business…</span>';
+        '<span class="btn-icon">⏳</span><span>Saving Details…</span>';
 
       const targetPhone = whatsappVal || mobile;
 
@@ -3832,10 +3832,10 @@ https://bimadekhoinsurance.com
         ? `intent://send?phone=${cleanPhone}&text=${encodedMsg}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent(standardApiFallback)};end;`
         : standardApiFallback;
 
-      // Wait for Google Apps Script POST to complete (with a 5s safety cap) before navigating away
+      // Wait for Google Apps Script POST to complete (with a 10s safety cap) before navigating away
       await Promise.race([
         crmRequestPromise,
-        new Promise(resolve => setTimeout(resolve, 5000))
+        new Promise(resolve => setTimeout(resolve, 10000))
       ]);
 
       successMsg.style.display = 'block';
